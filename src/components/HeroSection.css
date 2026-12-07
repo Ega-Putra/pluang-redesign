@@ -1,0 +1,1054 @@
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  background: #000000;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* 1440px Figma reference stage centered in full-bleed black backdrop */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 1318px;
+}
+
+/* Keyframes for living upper aurora, pulsing border crown glow, and twinkling stars */
+@keyframes auroraPulse {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: translate3d(calc(-50% - 42px), -14px, 0) scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(calc(-50% + 42px), 22px, 0) scale(1.12);
+  }
+}
+
+@keyframes auroraEllipseFlow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: rotate(22deg) translate3d(68px, -28px, 0) scale(0.88, 0.94);
+    filter: hue-rotate(-14deg) brightness(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(39deg) translate3d(-72px, 44px, 0) scale(1.18, 1.12);
+    filter: hue-rotate(18deg) brightness(1.3);
+  }
+}
+
+@keyframes auroraBeam1 {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translate3d(62px, -26px, 0) rotate(-8deg) skewX(-6deg) scale(0.9, 0.92);
+    filter: hue-rotate(-14deg) brightness(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-70px, 34px, 0) rotate(6deg) skewX(5deg) scale(1.16, 1.24);
+    filter: hue-rotate(18deg) brightness(1.35);
+  }
+}
+
+@keyframes auroraBeam2 {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate3d(-58px, 28px, 0) rotate(5deg) skewX(5deg) scale(1.14, 1.22);
+    filter: hue-rotate(16deg) brightness(1.32);
+  }
+  50% {
+    opacity: 0.22;
+    transform: translate3d(66px, -28px, 0) rotate(-8deg) skewX(-6deg) scale(0.88, 0.92);
+    filter: hue-rotate(-14deg) brightness(0.85);
+  }
+}
+
+@keyframes auroraBeam3 {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: rotate(-6deg) translate3d(54px, -24px, 0) skewX(-5deg) scale(0.9, 0.92);
+    filter: hue-rotate(-12deg) brightness(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(10deg) translate3d(-66px, 38px, 0) skewX(6deg) scale(1.16, 1.25);
+    filter: hue-rotate(20deg) brightness(1.35);
+  }
+}
+
+@keyframes auroraCurtainWave {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: rotate(32deg) translate3d(90px, -40px, 0) scaleX(0.85) scaleY(0.9);
+  }
+  50% {
+    opacity: 0.92;
+    transform: rotate(24deg) translate3d(-95px, 45px, 0) scaleX(1.22) scaleY(1.18);
+  }
+}
+
+@keyframes borderGlowBreath {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.82, 0.72);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15, 1.32);
+  }
+}
+
+@keyframes borderBloomPulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateX(-50%) scale(0.8, 0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.16, 1.34);
+  }
+}
+
+@keyframes borderRimGlow {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(226, 188, 255, 0.2),
+      0 -4px 20px rgba(180, 109, 254, 0.1),
+      0 36px 90px rgba(0, 0, 0, 0.85);
+  }
+  50% {
+    box-shadow:
+      inset 0 2px 0 rgba(245, 224, 255, 0.9),
+      0 -16px 68px rgba(180, 109, 254, 0.58),
+      0 36px 90px rgba(0, 0, 0, 0.85);
+  }
+}
+
+@keyframes borderTopSweep {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateX(-18%) scaleX(0.82);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(18%) scaleX(1.14);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.16;
+    filter: brightness(0.82);
+  }
+  48% {
+    opacity: 1;
+    filter: brightness(1.85);
+  }
+}
+
+/* Figma node 7:57 - centered ambient purple glow */
+.hero-ellipse-bg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1024px;
+  height: 1024px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+  animation: auroraPulse 14s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.hero-ellipse-bg-inner {
+  position: absolute;
+  inset: -48.83%;
+}
+
+.hero-ellipse-bg-inner img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Figma node 3:22 - subtle rising trendline graph in top right */
+.hero-graph {
+  position: absolute;
+  left: 669.1px;
+  top: 66.28px;
+  width: 645px;
+  height: 286px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-graph-inner {
+  position: absolute;
+  inset: -0.38% 0 -0.11% 0;
+}
+
+.hero-graph-inner img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Figma node 3:27 - diagonal purple aurora light rays (un-isolated so plus-lighter blends with #000 + Ellipse 25) */
+.hero-light-group {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-beam-1 {
+  position: absolute;
+  left: 812.1px;
+  top: -89.72px;
+  width: 254.5px;
+  height: 335px;
+  z-index: 3;
+  mix-blend-mode: plus-lighter;
+  animation: auroraBeam1 11s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity, filter;
+}
+
+.hero-beam-2 {
+  position: absolute;
+  left: 881.1px;
+  top: -45.72px;
+  width: 254.5px;
+  height: 335px;
+  z-index: 3;
+  mix-blend-mode: plus-lighter;
+  animation: auroraBeam2 13.5s cubic-bezier(0.45, 0, 0.55, 1) infinite -3.6s;
+  will-change: transform, opacity, filter;
+}
+
+.hero-beam-inner {
+  position: absolute;
+  inset: -6.81% -9.11% -6.84% -9.03%;
+}
+
+.hero-beam-inner img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.hero-beam-3-wrap {
+  position: absolute;
+  left: 954.1px;
+  top: -66.72px;
+  width: 266.036px;
+  height: 343.678px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  mix-blend-mode: plus-lighter;
+}
+
+.hero-beam-3-rot {
+  flex: none;
+  transform: rotate(2deg);
+  animation: auroraBeam3 15s cubic-bezier(0.45, 0, 0.55, 1) infinite -6.4s;
+  will-change: transform, opacity, filter;
+}
+
+.hero-beam-3-box {
+  position: relative;
+  width: 254.5px;
+  height: 335px;
+}
+
+.hero-light-ellipse-wrap {
+  position: absolute;
+  left: 662px;
+  top: -263px;
+  width: 659.014px;
+  height: 706.712px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.hero-light-ellipse-rot {
+  flex: none;
+  transform: rotate(31deg);
+  animation: auroraEllipseFlow 12.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity, filter;
+}
+
+.hero-aurora-curtain {
+  position: absolute;
+  right: 80px;
+  top: -120px;
+  width: 560px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(180, 109, 254, 0.52) 0%,
+    rgba(73, 61, 255, 0.45) 42%,
+    rgba(73, 61, 255, 0) 75%
+  );
+  filter: blur(42px);
+  mix-blend-mode: plus-lighter;
+  z-index: 3;
+  animation: auroraCurtainWave 11.5s cubic-bezier(0.45, 0, 0.55, 1) infinite -3s;
+  will-change: transform, opacity;
+}
+
+.hero-light-ellipse-box {
+  position: relative;
+  width: 427.931px;
+  height: 567.347px;
+}
+
+.hero-light-ellipse-inner {
+  position: absolute;
+  inset: -43.31% -57.42%;
+}
+
+.hero-light-ellipse-inner img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Figma node 3:49 - twinkling star particle cluster */
+.hero-particle {
+  position: absolute;
+  left: 909.1px;
+  top: 18.28px;
+  width: 184px;
+  height: 129px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hero-particle-inner {
+  position: absolute;
+  inset: -1.55% -1.09%;
+}
+
+.star-slice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  animation-name: starTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity, filter;
+}
+
+/* Non-overlapping 9-region clip slices so stars in particle.svg twinkle individually */
+.star-particle-1 {
+  clip-path: inset(0 78% 55% 0);
+  animation-duration: 5.4s;
+  animation-delay: -0.6s;
+}
+
+.star-particle-2 {
+  clip-path: inset(45% 78% 0 0);
+  animation-duration: 7.2s;
+  animation-delay: -2.8s;
+}
+
+.star-particle-3 {
+  clip-path: inset(0 51% 45% 22%);
+  animation-duration: 6.1s;
+  animation-delay: -4.4s;
+}
+
+.star-particle-4 {
+  clip-path: inset(55% 51% 0 22%);
+  animation-duration: 8.2s;
+  animation-delay: -1.8s;
+}
+
+.star-particle-5 {
+  clip-path: inset(0 32% 48% 49%);
+  animation-duration: 5.6s;
+  animation-delay: -3.4s;
+}
+
+.star-particle-6 {
+  clip-path: inset(52% 32% 0 49%);
+  animation-duration: 7.6s;
+  animation-delay: -5.8s;
+}
+
+.star-particle-7 {
+  clip-path: inset(0 23% 0 68%);
+  animation-duration: 6.5s;
+  animation-delay: -1.2s;
+}
+
+.star-particle-8 {
+  clip-path: inset(0 8% 0 77%);
+  animation-duration: 8.6s;
+  animation-delay: -4.9s;
+}
+
+.star-particle-9 {
+  clip-path: inset(0 0 0 92%);
+  animation-duration: 5.9s;
+  animation-delay: -2.2s;
+}
+
+/* Figma node 5:31 - Header / Navbar */
+.hero-header {
+  position: relative;
+  z-index: 30;
+  padding-top: 21px;
+  width: 100%;
+}
+
+.hero-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1330px;
+}
+
+.hero-nav-left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hero-logo-link {
+  display: block;
+  width: 182px;
+  height: 99px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.hero-logo-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+
+.hero-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.hero-nav-item-wrap {
+  position: relative;
+}
+
+.hero-nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-nav);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: normal;
+  color: #ffffff;
+  white-space: nowrap;
+  padding: 4px 0;
+  transition: opacity 0.18s ease, color 0.18s ease;
+}
+
+.hero-nav-trigger:hover,
+.hero-nav-trigger[aria-expanded='true'] {
+  color: #e6ccff;
+}
+
+.hero-nav-chevron {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.hero-nav-trigger[aria-expanded='true'] .hero-nav-chevron {
+  transform: rotate(180deg);
+}
+
+.hero-nav-chevron img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Interactive dropdown panel matching dark Web3 purple theme */
+.hero-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  min-width: 280px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(12, 8, 22, 0.94);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(180, 109, 254, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 36px rgba(180, 109, 254, 0.18);
+  z-index: 60;
+  display: flex;
+  gap: 24px;
+}
+
+.hero-dropdown-wide {
+  min-width: 480px;
+}
+
+.hero-dropdown-group {
+  flex: 1;
+  min-width: 190px;
+}
+
+.hero-dropdown-heading {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #b46dfe;
+  margin: 0 0 10px 8px;
+}
+
+.hero-dropdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-dropdown-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background-color 0.16s ease;
+}
+
+.hero-dropdown-link:hover {
+  background: rgba(180, 109, 254, 0.14);
+}
+
+.hero-dropdown-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.hero-dropdown-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #e9d5ff;
+  background: rgba(180, 109, 254, 0.24);
+  border: 1px solid rgba(180, 109, 254, 0.45);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.hero-dropdown-desc {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+/* Figma node 5:23 - Pluang+ pill button */
+.hero-pluang-plus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 106 39' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.20000000298023224'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-6.9 2.1 -5.7077 -18.754 73.5 6)'><stop stop-color='rgba(255,255,255,0)' offset='0'/><stop stop-color='rgba(255,255,255,0.5)' offset='0.49772'/><stop stop-color='rgba(255,255,255,1)' offset='1'/></radialGradient></defs></svg>"),
+    linear-gradient(90deg, rgb(180, 109, 254) 0%, rgb(180, 109, 254) 100%);
+  font-family: var(--font-nav);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: normal;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.hero-pluang-plus-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(180, 109, 254, 0.55);
+  filter: brightness(1.08);
+}
+
+.hero-mobile-actions {
+  display: none;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+/* Figma node 5:32 - Hero Copy Block */
+.hero-copy-block {
+  position: relative;
+  z-index: 15;
+  width: min(801px, calc(100% - 48px));
+  margin: 156px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.hero-headline {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: clamp(38px, 4.44vw, 64px);
+  line-height: 1.28;
+  text-align: center;
+  background-image:
+    linear-gradient(111.5826206605203deg, rgba(61, 0, 124, 0.72) 19.536%, rgba(255, 255, 255, 0.98) 62.377%, rgba(61, 0, 125, 0.72) 124.88%),
+    linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hero-headline-regular {
+  font-weight: 400;
+}
+
+.hero-headline-bold {
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(16px, 1.39vw, 20px);
+  line-height: normal;
+  text-align: center;
+  background-image:
+    linear-gradient(158.39919578993477deg, rgba(61, 0, 124, 0.32) 19.536%, rgba(255, 255, 255, 0.45) 52.67%, rgba(61, 0, 125, 0.32) 124.88%),
+    linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Figma node 5:26 - Go To Pluang Trade CTA */
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  font-family: var(--font-nav);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: normal;
+  color: #ffffff;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-cta-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(180, 109, 254, 0.34);
+  border-color: rgba(180, 109, 254, 0.55);
+  box-shadow: 0 0 32px rgba(180, 109, 254, 0.36);
+}
+
+/* Un-isolated anchor stage so plus-lighter glows blend directly onto background & bezel */
+.hero-preview-stage {
+  position: relative;
+  width: 100%;
+  margin-top: 97px;
+}
+
+/* Figma node 6:56 - Sparkling dots above preview frame (87px above frame top) */
+.hero-sparkles-above {
+  position: absolute;
+  left: 587px;
+  top: -87px;
+  width: 258px;
+  height: 51px;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.hero-sparkles-above-inner {
+  position: absolute;
+  inset: -3.92% -0.78%;
+}
+
+/* Non-overlapping 7-region clip slices so stars in sparkles-dots.svg twinkle individually */
+.star-above-1 {
+  clip-path: inset(0 90% 0 0);
+  animation-duration: 5.8s;
+  animation-delay: -1.0s;
+}
+
+.star-above-2 {
+  clip-path: inset(0 75% 0 10%);
+  animation-duration: 7.4s;
+  animation-delay: -3.6s;
+}
+
+.star-above-3 {
+  clip-path: inset(0 50% 44% 25%);
+  animation-duration: 5.2s;
+  animation-delay: -2.2s;
+}
+
+.star-above-4 {
+  clip-path: inset(56% 50% 0 25%);
+  animation-duration: 7.9s;
+  animation-delay: -5.4s;
+}
+
+.star-above-5 {
+  clip-path: inset(0 34% 0 50%);
+  animation-duration: 6.4s;
+  animation-delay: -1.6s;
+}
+
+.star-above-6 {
+  clip-path: inset(0 20% 0 66%);
+  animation-duration: 8.4s;
+  animation-delay: -4.4s;
+}
+
+.star-above-7 {
+  clip-path: inset(0 0 0 80%);
+  animation-duration: 6.8s;
+  animation-delay: -3.0s;
+}
+
+/* Figma node 6:46 - Glowing purple aura ON TOP of frame border (matches Figma childOrder: 6:46 above 5:34) */
+.hero-preview-glow-inner {
+  position: absolute;
+  left: 428px;
+  top: -44px;
+  width: 586.15px;
+  height: 70px;
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.hero-preview-glow-inner-pad {
+  position: absolute;
+  inset: -193.43% -23.1%;
+  animation: borderGlowBreath 6.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.hero-preview-glow-inner-pad img,
+.hero-preview-glow-outer-pad img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.hero-preview-glow-outer {
+  position: absolute;
+  left: 314px;
+  top: -44px;
+  width: 821.998px;
+  height: 70px;
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.hero-preview-glow-outer-pad {
+  position: absolute;
+  inset: -193.43% -16.47%;
+  animation: borderGlowBreath 7.4s cubic-bezier(0.45, 0, 0.55, 1) infinite -0.7s;
+  will-change: transform, opacity;
+}
+
+/* Extra additive top-bezel bloom mirroring Figma's blurred #493DFF + #B46DFE rim spill */
+.hero-border-bloom {
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  width: min(860px, 88%);
+  height: 82px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 65%,
+    rgba(196, 134, 255, 0.92) 0%,
+    rgba(73, 61, 255, 0.68) 42%,
+    rgba(73, 61, 255, 0) 74%
+  );
+  filter: blur(28px);
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+  z-index: 12;
+  animation: borderBloomPulse 6.8s cubic-bezier(0.45, 0, 0.55, 1) infinite -0.4s;
+  will-change: transform, opacity;
+}
+
+/* Luminous sweeping highlight right along the top border edge */
+.hero-border-top-sweep {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 0;
+  height: 15px;
+  border-radius: 16px 16px 0 0;
+  background: radial-gradient(
+    45% 100% at 50% 0%,
+    rgba(242, 224, 255, 0.92) 0%,
+    rgba(180, 109, 254, 0.65) 45%,
+    rgba(180, 109, 254, 0) 100%
+  );
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+  z-index: 11;
+  animation: borderTopSweep 9.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Figma node 5:34 - Framed Pluang Web Trading Preview with exact radial-gradient translucent bezel */
+.hero-preview-frame {
+  position: relative;
+  z-index: 10;
+  width: min(1025px, calc(100% - 48px));
+  aspect-ratio: 1025 / 617;
+  margin: 0 auto;
+  transform: translateX(0.5px);
+  padding: 15px;
+  border-radius: 16px;
+  background: radial-gradient(
+    52% 48% at 50% 0%,
+    rgba(180, 109, 254, 0.76) 0%,
+    rgba(148, 88, 240, 0.42) 34%,
+    rgba(180, 109, 254, 0.14) 68%,
+    rgba(180, 109, 254, 0.08) 100%
+  );
+  animation: borderRimGlow 6.8s cubic-bezier(0.45, 0, 0.55, 1) infinite -0.4s;
+}
+
+.hero-preview-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #0c0d11;
+}
+
+.hero-preview-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+
+.hero-preview-tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+/* Mobile navigation drawer */
+.mobile-nav-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 3, 10, 0.96);
+  backdrop-filter: blur(20px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.mobile-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-nav-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 12px;
+}
+
+.mobile-nav-item-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  padding: 6px 0;
+}
+
+.mobile-nav-sublinks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding-top: 8px;
+  padding-left: 12px;
+}
+
+.mobile-nav-sublink {
+  font-size: 14px;
+  color: #d4d4d8;
+  padding: 4px 0;
+}
+
+@media (max-width: 1380px) {
+  .hero-nav-row {
+    padding-right: 32px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .hero-nav-links {
+    gap: 16px;
+  }
+
+  .hero-nav-trigger,
+  .hero-pluang-plus-btn {
+    font-size: 17px;
+  }
+
+  .hero-graph {
+    left: auto;
+    right: 60px;
+    width: 48vw;
+    height: auto;
+    aspect-ratio: 645 / 286;
+  }
+
+  .hero-sparkles-above,
+  .hero-preview-glow-inner,
+  .hero-preview-glow-outer {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-stage {
+    min-height: auto;
+    padding-bottom: 56px;
+  }
+
+  .hero-nav-row {
+    padding-inline: 16px 20px;
+  }
+
+  .hero-logo-link {
+    width: 140px;
+    height: 76px;
+  }
+
+  .hero-nav-links,
+  .hero-desktop-plus {
+    display: none;
+  }
+
+  .hero-mobile-actions {
+    display: flex;
+  }
+
+  .hero-pluang-plus-btn {
+    font-size: 15px;
+    padding: 7px 14px;
+  }
+
+  .hero-copy-block {
+    margin-top: 72px;
+    gap: 18px;
+  }
+
+  .hero-cta-btn {
+    font-size: 17px;
+    padding: 9px 18px;
+  }
+
+  .hero-preview-stage {
+    margin-top: 48px;
+  }
+
+  .hero-preview-frame {
+    padding: 8px;
+    border-radius: 12px;
+    transform: none;
+  }
+
+  .hero-sparkles-above {
+    display: none;
+  }
+
+  .hero-preview-glow-inner {
+    top: -28px;
+    width: 70%;
+  }
+
+  .hero-preview-glow-outer {
+    top: -28px;
+    width: 92%;
+  }
+}
